@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=Aton
+GenericName=Notes
+GenericName[ro]=Notițe
+Comment=Quick notes, easy to write and easy to find
+Comment[ro]=Notițe rapide, scrise și găsite ușor
+Exec=aton %F
+Icon=io.github.ThinkRoot99.Aton
+Terminal=false
+Categories=Utility;TextEditor;
+MimeType=text/markdown;text/x-markdown;text/plain;
+Keywords=memo;markdown;text;
+Keywords[ro]=note;bilet;markdown;text;
+StartupNotify=true

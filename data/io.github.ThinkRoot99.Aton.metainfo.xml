@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright 2026 ThinkRoot -->
+<component type="desktop-application">
+  <id>io.github.ThinkRoot99.Aton</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+
+  <name>Aton</name>
+  <summary>Quick notes, easy to write and easy to find</summary>
+  <summary xml:lang="ro">Notițe rapide, scrise și găsite ușor</summary>
+
+  <developer id="site.thinkopen">
+    <name>ThinkRoot</name>
+  </developer>
+
+  <description>
+    <p>Aton is for short notes, written quickly. The first line is the title, and every note is a Markdown file in the Aton folder in your Documents, which you can open with any program or synchronize.</p>
+    <p xml:lang="ro">Aton e pentru notițe scurte, scrise repede. Primul rând e titlul, iar fiecare notiță e un fișier Markdown în dosarul Aton din Documente, pe care îl poți deschide cu orice program sau sincroniza.</p>
+    <ul>
+      <li>Saves by itself, without losing a letter</li>
+      <li xml:lang="ro">Se salvează singur, fără să se piardă nicio literă</li>
+      <li>Search without accents or capital letters</li>
+      <li xml:lang="ro">Căutare fără diacritice și fără litere mari</li>
+      <li>Light Markdown highlighting</li>
+      <li xml:lang="ro">Evidențiere Markdown ușoară</li>
+      <li>Everything with the keyboard alone, or with the mouse</li>
+      <li xml:lang="ro">Totul numai din tastatură sau cu mouse-ul</li>
+    </ul>
+  </description>
+
+  <launchable type="desktop-id">io.github.ThinkRoot99.Aton.desktop</launchable>
+  <provides>
+    <binary>aton</binary>
+  </provides>
+
+  <url type="bugtracker">https://github.com/ThinkRoot99/Aton/issues</url>
+  <url type="vcs-browser">https://github.com/ThinkRoot99/Aton</url>
+
+  <content_rating type="oars-1.1"/>
+
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <control>touch</control>
+  </supports>
+
+  <releases>
+    <release version="2.0.0" date="2026-12-20"/>
+  </releases>
+</component>

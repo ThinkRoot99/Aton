@@ -1,0 +1,8 @@
+/target
+/flatpak/build-dir
+/flatpak/repo
+/flatpak/.flatpak-builder
+/appimage/build
+/appimage/*.AppImage
+/appimage/*.zsync
+idei.txt
