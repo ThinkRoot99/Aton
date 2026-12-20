@@ -146,7 +146,7 @@ impl Ui {
         let window = adw::ApplicationWindow::builder().application(app).title("Aton").default_width(980).default_height(660).build();
         let toasts = adw::ToastOverlay::new();
         window.set_content(Some(&toasts));
-        let paned = gtk::Paned::builder().orientation(gtk::Orientation::Horizontal).position(200).shrink_start_child(false).shrink_end_child(false).build();
+        let paned = gtk::Paned::builder().orientation(gtk::Orientation::Horizontal).position(200).resize_start_child(false).shrink_start_child(false).shrink_end_child(false).build();
         toasts.set_child(Some(&paned));
 
         // ---------- stânga: lista ----------

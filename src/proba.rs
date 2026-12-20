@@ -2,7 +2,7 @@
 //! Doar la dezvoltare: probele fără ecran, pornite din variabile ATON_*.
 //! ATON_TEST=1 încearcă pe rând ce face Aton (din tastatură, cu mouse-ul, cu fișierele) și scrie OK sau GREȘIT;
 //! ATON_PNG=<fișier> face o captură a ferestrei și închide (ATON_ALEGE=<titlu> alege notița,
-//! ATON_CAUTA=<text> caută, ATON_NOUA=1 face o notiță nouă, ATON_INTUNERIC=1 tema întunecată).
+//! ATON_CAUTA=<text> caută, ATON_NOUA=1 face o notiță nouă, ATON_INTUNERIC=1 tema întunecată, ATON_MAXIM=1 fereastra pe tot ecranul).
 
 use super::*;
 use gtk::graphene;
@@ -56,6 +56,9 @@ pub(super) fn probe(ui: &Rc<Ui>) {
     let Some(png) = std::env::var_os("ATON_PNG") else { return };
     let ui = ui.clone();
     glib::MainContext::default().spawn_local(async move {
+        if std::env::var_os("ATON_MAXIM").is_some() {
+            ui.window.maximize();
+        }
         if std::env::var_os("ATON_INTUNERIC").is_some() {
             adw::StyleManager::default().set_color_scheme(adw::ColorScheme::ForceDark);
         }
