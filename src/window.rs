@@ -99,17 +99,21 @@ fn format_time(time: SystemTime) -> String {
 /// Bucata de text de sub titlu: la căutare, cea în care apare ce ai căutat.
 fn snippet_for(body: &str, terms: &[String]) -> String {
     let mut part = String::new();
+    let mut cut = false;
     if let Some(&(start, _)) = find_matches(body, terms).first() {
-        let begin = start.saturating_sub(25);
-        part = body.chars().skip(begin).take(200).collect();
-        if begin > 0 {
-            part.insert(0, '…');
-        }
+        // de la începutul rândului, dacă e aproape; altfel cu 25 de litere înainte
+        let chars: Vec<char> = body.chars().collect();
+        let line_start = chars[..start].iter().rposition(|&c| c == '\n').map_or(0, |p| p + 1);
+        let begin = if start - line_start <= 25 { line_start } else { start - 25 };
+        part = chars[begin..].iter().take(200).collect();
+        cut = begin > 0;
     }
     if part.is_empty() {
         part = body.chars().take(200).collect();
     }
-    plain_text(&part).split_whitespace().collect::<Vec<_>>().join(" ")
+    // semnele Markdown se scot înainte de „…”, ca „- ” de la începutul rândului să fie recunoscut
+    let text = plain_text(&part).split_whitespace().collect::<Vec<_>>().join(" ");
+    if cut { format!("…{text}") } else { text }
 }
 
 fn file_filters() -> gio::ListStore {

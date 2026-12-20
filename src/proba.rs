@@ -2,7 +2,7 @@
 //! Doar la dezvoltare: probele fără ecran, pornite din variabile ATON_*.
 //! ATON_TEST=1 încearcă pe rând ce face Aton (din tastatură, cu mouse-ul, cu fișierele) și scrie OK sau GREȘIT;
 //! ATON_PNG=<fișier> face o captură a ferestrei și închide (ATON_ALEGE=<titlu> alege notița,
-//! ATON_CAUTA=<text> caută, ATON_NOUA=1 face o notiță nouă, ATON_INTUNERIC=1 tema întunecată, ATON_MAXIM=1 fereastra pe tot ecranul).
+//! ATON_CAUTA=<text> caută, ATON_NOUA=1 face o notiță nouă, ATON_INTUNERIC=1 tema întunecată, ATON_MAXIM=1 fereastra pe tot ecranul, ATON_SCARA=2 captura de două ori mai mare).
 
 use super::*;
 use gtk::graphene;
@@ -76,11 +76,14 @@ pub(super) fn probe(ui: &Rc<Ui>) {
         }
         wait(700).await;
         let (w, h) = (ui.window.width(), ui.window.height());
+        let scale: f32 = std::env::var("ATON_SCARA").ok().and_then(|v| v.parse().ok()).unwrap_or(1.0);
         let paintable = gtk::WidgetPaintable::new(Some(&ui.window));
         let snapshot = gtk::Snapshot::new();
+        snapshot.scale(scale, scale);
         paintable.snapshot(&snapshot, f64::from(w), f64::from(h));
         if let (Some(node), Some(native)) = (snapshot.to_node(), ui.window.native()) {
-            let texture = native.renderer().expect("ecran").render_texture(node, Some(&graphene::Rect::new(0.0, 0.0, w as f32, h as f32)));
+            let rect = graphene::Rect::new(0.0, 0.0, w as f32 * scale, h as f32 * scale);
+            let texture = native.renderer().expect("ecran").render_texture(node, Some(&rect));
             let _ = texture.save_to_png(png);
         }
         ui.window.close();
