@@ -146,12 +146,12 @@ impl Ui {
         let window = adw::ApplicationWindow::builder().application(app).title("Aton").default_width(980).default_height(660).build();
         let toasts = adw::ToastOverlay::new();
         window.set_content(Some(&toasts));
-        let paned = gtk::Paned::builder().orientation(gtk::Orientation::Horizontal).position(250).shrink_start_child(false).shrink_end_child(false).build();
+        let paned = gtk::Paned::builder().orientation(gtk::Orientation::Horizontal).position(200).shrink_start_child(false).shrink_end_child(false).build();
         toasts.set_child(Some(&paned));
 
         // ---------- stânga: lista ----------
         let sidebar = adw::ToolbarView::new();
-        sidebar.set_size_request(190, -1);
+        sidebar.set_size_request(170, -1);
         paned.set_start_child(Some(&sidebar));
         let header = adw::HeaderBar::builder().show_title(false).show_end_title_buttons(false).build();
         let new_button = gtk::Button::builder().icon_name("list-add-symbolic").tooltip_text(label(t("Notiță nouă (Ctrl+N)", "New note (Ctrl+N)"))).action_name("win.new-note").build();
