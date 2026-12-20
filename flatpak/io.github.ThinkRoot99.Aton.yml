@@ -1,0 +1,50 @@
+# Aton ca Flatpak.
+#
+# Construire și instalare locală (din dosarul flatpak/):
+#   flatpak-builder --user --install --force-clean build-dir io.github.ThinkRoot99.Aton.yml
+# După o schimbare în Cargo.lock: python3 flatpak/genereaza-surse.py > flatpak/cargo-sources.json
+id: io.github.ThinkRoot99.Aton
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: aton
+
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  # notițele (fișiere .md în dosarul Aton din Documente); restul fișierelor trec prin portalul de fișiere
+  - --filesystem=xdg-documents/Aton:create
+
+build-options:
+  append-path: /usr/lib/sdk/rust-stable/bin
+  env:
+    CARGO_HOME: /run/build/aton/cargo
+    CARGO_NET_OFFLINE: 'true'
+    # varianta finală: fără ea, Aton se consideră varianta de dezvoltare (identitate și notițe separate)
+    ATON_PACHET: '1'
+
+modules:
+  - name: aton
+    buildsystem: simple
+    build-commands:
+      - cargo --offline build --release --locked
+      - install -Dm755 target/release/aton -t /app/bin
+      - install -Dm644 data/io.github.ThinkRoot99.Aton.desktop -t /app/share/applications
+      - install -Dm644 data/io.github.ThinkRoot99.Aton.metainfo.xml -t /app/share/metainfo
+      - install -Dm644 data/icons/hicolor/scalable/apps/io.github.ThinkRoot99.Aton.svg -t /app/share/icons/hicolor/scalable/apps
+      - install -Dm644 data/icons/hicolor/symbolic/apps/io.github.ThinkRoot99.Aton-symbolic.svg -t /app/share/icons/hicolor/symbolic/apps
+    sources:
+      - type: dir
+        path: ..
+        skip:
+          - target
+          - .git
+          - flatpak/build-dir
+          - flatpak/repo
+          - flatpak/.flatpak-builder
+          - appimage
+      - cargo-sources.json

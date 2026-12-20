@@ -2,7 +2,12 @@
 /flatpak/build-dir
 /flatpak/repo
 /flatpak/.flatpak-builder
-/appimage/build
-/appimage/*.AppImage
-/appimage/*.zsync
+/flatpak/*.flatpak
+# AppImage: uneltele descărcate și rezultatele
+appimage/.cargo/
+appimage/.target/
+appimage/unelte/
+appimage/build/
+appimage/*.AppImage
+appimage/*.zsync
 idei.txt
